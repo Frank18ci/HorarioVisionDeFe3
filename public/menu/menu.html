@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu</title>
+    <link rel="stylesheet" href="../../dist/styles.css">
+</head>
+<body class="h-screen sm:overflow-hidden">
+    <header class="bg-blue-800 px-4 py-2">
+        <div>
+            <img src="../img/LogoVisionFe.png" class="h-14" alt="logo de vision de fe">
+        </div>
+    </header>
+    <main class="flex h-full">
+        <!-- Menu Lateral -->
+        <div class="w-1/6 bg-blue-900">
+            <div class="flex flex-col justify-center items-center gap-4 py-2">
+                <p class="text-white text-2xl">Menu Lateral</p>
+                <ul class="space-y-2">
+                    <li><a href="#" class="text-gray-300 hover:text-gray-100 text-xl">Horario</a></li>
+                    <li><a href="#" class="text-gray-300 hover:text-gray-100 text-xl">Proximo</a></li>
+                    <li><a href="#" class="text-gray-300 hover:text-gray-100 text-xl">Proximo</a></li>
+                </ul>   
+            </div>
+        </div>
+        <!-- Contenido Principal -->
+        <div class="w-5/6 bg-zinc-100">
+            <div class="py-2 mx-auto container w-full px-4">
+                <!-- Session superior -->
+                <div class="flex justify-between flex-wrap gap-4">
+                    <div class="flex items-center gap-6 bg-white rounded-lg shadow px-6 py-4">
+                        <p class="text-xl font-semibold text-blue-900">Selecciona turno:</p>
+                        <select class="select-turno border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500" id="sltTurno"></select>
+                        <button class="btn-agregar bg-blue-600 hover:bg-blue-700 text-white rounded-lg px-4 py-2 transition-colors duration-200" id="btnAgregar">Agregar</button>
+                        <div class="extraAgregar flex items-center gap-2 box-nombre">
+                            <label class="text-gray-700 font-medium">Nombre:</label>
+                            <input type="text" class="iptNombre border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+                        </div>
+                        <div class="flex gap-2">
+                            <button class="extraAgregar bg-green-600 hover:bg-green-700 text-white rounded-lg px-4 py-2 transition-colors duration-200" id="btnConfirmar">Confirmar</button>
+                            <button class="extraAgregar bg-red-600 hover:bg-red-700 text-white rounded-lg px-4 py-2 transition-colors duration-200" id="btnCancelar">Cancelar</button>
+                            <button class="btn-agregar bg-yellow-500 hover:bg-yellow-600 text-white rounded-lg px-4 py-2 transition-colors duration-200" id="btnEliminar">Eliminar</button>
+                            <button class="bg-gray-500 hover:bg-gray-600 text-white rounded-lg px-4 py-2 transition-colors duration-200" id="btnDefecto">Defecto</button>
+                        </div>
+                    </div>
+                    <div class="flex gap-6 items-center">
+                        <div class="flex flex-col">
+                            <label for="iptInicio" class="text-sm font-medium text-gray-700 mb-1">Inicio:</label>
+                            <input id="iptInicio" type="time" class="border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+                        </div>
+                        <div class="flex flex-col">
+                            <label for="iptFin" class="text-sm font-medium text-gray-700 mb-1">Fin:</label>
+                            <input id="iptFin" type="time" disabled class="border border-gray-300 rounded-lg px-3 py-2 bg-gray-100 text-gray-500 cursor-not-allowed" />
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Tabla de Contenido -->
+                <div>
+                    <div class="flex justify-between items-center py-4">
+                        <h2 class="text-2xl">Tabla de Control</h2>
+                        <div class="flex gap-4">
+                            <button class="bg-green-700 hover:bg-green-800 rounded-lg py-2 px-4 cursor-pointer text-white" id="btnActualizar">Actualizar</button>
+                            <button class="bg-blue-700 hover:bg-blue-800 rounded-lg py-2 px-4 cursor-pointer text-white" id="btnAbrirVentana">Abrir Ventana</button>
+                        </div>
+                    </div>
+                    <div class="overflow-x-auto rounded-lg shadow">
+                        <table class="min-w-full bg-white border border-gray-200">
+                            <thead class="bg-blue-800 text-white">
+                                <tr>
+                                    <th class="px-6 py-3 text-left text-sm font-semibold">Texto</th>
+                                    <th class="px-6 py-3 text-left text-sm font-semibold">Tiempo (min)</th>
+                                    <th class="px-6 py-3 text-left text-sm font-semibold">Hora fin parte</th>
+                                    <th class="px-6 py-3 text-left text-sm font-semibold">Opciones</th>
+                                </tr>
+                            </thead>
+                            <tbody class="tBodyTablaControl divide-y divide-gray-200">
+                                <tr>
+                                    <td class="px-6 py-4 whitespace-nowrap">Ejemplo de texto</td>
+                                    <td class="px-6 py-4 whitespace-nowrap">30</td>
+                                    <td class="px-6 py-4 whitespace-nowrap">12:00</td>
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <button class="bg-blue-500 hover:bg-blue-600 text-white rounded-lg px-4 py-2">Editar</button>
+                                        <button class="bg-red-500 hover:bg-red-600 text-white rounded-lg px-4 py-2">Eliminar</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer>
+    </footer>
+    <!-- <script src="../data/horarios.js"></script> -->
+    <script src="../../dist/menu/menu.js">
+    </script>
+    
+</body>
+</html>

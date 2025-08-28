@@ -1,0 +1,20 @@
+{
+  "name": "horariovsf3",
+  "version": "1.0.0",
+  "description": "This is a system of horario ",
+  "license": "ISC",
+  "author": "Franklin Carpio",
+  "type": "commonjs",
+  "main": "index.js",
+  "scripts": {
+    "build": "tsc && tailwindcss -i ./src/styles.css -o ./dist/styles.css && cpx \"public/**/*\" dist",
+    "watch": "concurrently \"tsc -w\" \"tailwindcss -i ./src/styles.css -o ./dist/styles.css -w\" \"cpx \\\"public/**/*\\\" dist -w\""
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.1.12",
+    "concurrently": "^9.2.1",
+    "cpx2": "^8.0.0",
+    "tailwindcss": "^4.1.12",
+    "typescript": "^5.9.2"
+  }
+}
