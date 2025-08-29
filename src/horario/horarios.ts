@@ -1,26 +1,46 @@
-function setearHorario(horario: any) {
+import { horarios, turnos } from "../model/horarioType";
+
+// Funciones de guardado de horario para ventana emergente
+export function setearHorario(horario: horarios) : void {
     localStorage.setItem("horario", JSON.stringify(horario))
 }
-function obtenerHorarioJSON() {
-    const data = localStorage.getItem("horario");
-    return data ? JSON.parse(data) : null;
-}
-function guardarHorarioJSON(horario: any) {
-    localStorage.setItem("horario", JSON.stringify(horario))
+export function obtenerHorarioJSON() : horarios {
+    const dataString = localStorage.getItem("horario");
+    let data: horarios;
+    try {
+        data = dataString ? JSON.parse(dataString) as horarios : { nombre: "", horainicio: "", tiempos: [] };
+        if (
+            !data ||
+            typeof data !== "object" ||
+            typeof data.nombre !== "string" ||
+            typeof data.horainicio !== "string" ||
+            !Array.isArray(data.tiempos)
+        ) {
+            data = { nombre: "", horainicio: "", tiempos: [] };
+        }
+    } catch {
+        data = { nombre: "", horainicio: "", tiempos: [] };
+    }
+    return data;
 }
 
-
-function setearHorarios() {
+// Funciones de guardado de horarios
+export function setearHorarios() : void {
     localStorage.setItem("horarios", JSON.stringify(horariosJSON))
 }
-function obtenerJSON() {
-    const data = localStorage.getItem("horarios");
-    return data ? JSON.parse(data) : null;
+export function obtenerJSON() : turnos {
+    let data : turnos = localStorage.getItem("horarios") as unknown as turnos;
+    if(!data){
+        setearHorarios();
+        data = localStorage.getItem("horarios") as unknown as turnos;
+    }
+    return JSON.parse(data as unknown as string) as turnos;
 }
-function guardarJSON(horarios: any) {
-    localStorage.setItem("horarios", JSON.stringify(horarios))
+export function guardarJSON(horarios: turnos) {
+    localStorage.setItem("horarios", JSON.stringify(horarios));
 }
-let horariosJSON = {
+
+const horariosJSON: turnos = {
     "turnos": [
         {
             "nombre": "primero",
